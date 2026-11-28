@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вариант 29</title>
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"
+    />
+    <style>
+        .swiper1 {
+            width: 600px;
+            height: 300px;
+            margin-bottom: 20px;
+        }
+
+        .swiper2 {
+            width: 600px;
+            height: 300px;
+        }
+
+        .container {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            right: 0;
+            width: 50%;
+            height: 50%;
+            margin: auto;
+
+        }
+
+        /* .swiper1 .sliper-slide, .swiper2 .sliper-slide {
+            position: relative;
+        } */
+
+        .swiper-slide img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .swiper1 p {
+            position: absolute;
+            bottom: 10px;
+            color: white;
+            font-size: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .swiper2 p {
+            position: absolute;
+            color: white;
+            font-size: 18px;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="swiper swiper1">
+            <div class="swiper-wrapper">
+                <div data-hash="slide1" class="swiper-slide">
+                    <img src="https://swiperjs.com/demos/images/abstract-1.jpg" />
+                    <p>slide1</p>
+                </div>
+                <div data-hash="slide2" class="swiper-slide">
+                    <img src="https://swiperjs.com/demos/images/abstract-2.jpg" />
+                    <p>slide2</p>
+                </div>
+                <div data-hash="slide3" class="swiper-slide">
+                    <img src="https://swiperjs.com/demos/images/abstract-3.jpg" />
+                    <p>slide3</p>
+                </div>
+            </div>
+
+            <div class="swiper-pagination s1-pagination"></div>
+
+            <div class="swiper-button-prev s1-prev"></div>
+            <div class="swiper-button-next s1-next"></div>
+
+            <div class="swiper-scrollbar s1-scrollbar"></div>
+        </div>
+
+        <div class="swiper swiper2">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <img src="https://swiperjs.com/demos/images/abstract-1.jpg" />
+                    <p>Текст</p>
+                </div>
+                <div class="swiper-slide">
+                    <img src="https://swiperjs.com/demos/images/abstract-2.jpg" />
+                    <p>Текст</p>
+                </div>
+                <div class="swiper-slide">
+                    <img src="https://swiperjs.com/demos/images/abstract-3.jpg" />
+                    <p>Текст</p>
+                </div>
+            </div>
+
+            <div class="swiper-pagination s2-pagination"></div>
+
+            <div class="swiper-button-prev s2-prev"></div>
+            <div class="swiper-button-next s2-next"></div>
+
+            <div class="swiper-scrollbar s2-scrollbar"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+    <script>
+        const swiper1 = new Swiper('.swiper1', {
+
+            direction: 'horizontal',
+            loop: true, 
+            effect: 'slide',
+
+            spaceBetween: 30,
+            hashNavigation: {
+                watchState: true,
+            },
+
+            pagination: {
+                el: '.s1-pagination',
+                type: 'progressbar',
+            },
+
+            navigation: {
+                nextEl: '.s1-next',
+                prevEl: '.s1-prev',
+            },
+
+
+            scrollbar: {
+                el: '.s1-scrollbar',
+            },
+            
+        });
+
+        const swiper2 = new Swiper('.swiper2', {
+
+            direction: 'horizontal',
+            loop: true, 
+            effect: 'fade',
+
+            pagination: {
+                el: '.s2-pagination',
+                type: 'custom',
+            },
+
+            navigation: {
+                nextEl: '.s2-next',
+                prevEl: '.s2-prev',
+            },
+
+            scrollbar: {
+                el: '.s2-scrollbar',
+            },
+            
+        });
+    </script>
+</body>
+</html> 
