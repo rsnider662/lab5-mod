@@ -13,6 +13,7 @@
             width: 600px;
             height: 300px;
             margin-bottom: 20px;
+            border-radius: 50%;
         }
 
         .swiper2 {
@@ -29,12 +30,7 @@
             width: 50%;
             height: 50%;
             margin: auto;
-
         }
-
-        /* .swiper1 .sliper-slide, .swiper2 .sliper-slide {
-            position: relative;
-        } */
 
         .swiper-slide img {
             display: block;
@@ -43,20 +39,19 @@
             object-fit: cover;
         }
 
-        .swiper1 p {
+        .swiper1 p, .swiper2 p {
             position: absolute;
-            bottom: 10px;
             color: white;
-            font-size: 18px;
+            font-size: 24px;
             left: 50%;
+        }
+
+        .swiper1 p {
+            bottom: 10px;
             transform: translateX(-50%);
         }
 
         .swiper2 p {
-            position: absolute;
-            color: white;
-            font-size: 18px;
-            left: 50%;
             top: 50%;
             transform: translate(-50%, -50%);
         }
@@ -66,17 +61,17 @@
     <div class="container">
         <div class="swiper swiper1">
             <div class="swiper-wrapper">
-                <div data-hash="slide1" class="swiper-slide">
+                <div class="swiper-slide">
                     <img src="https://swiperjs.com/demos/images/abstract-1.jpg" />
-                    <p>slide1</p>
+                    <p>Текст 1</p>
                 </div>
-                <div data-hash="slide2" class="swiper-slide">
+                <div class="swiper-slide">
                     <img src="https://swiperjs.com/demos/images/abstract-2.jpg" />
-                    <p>slide2</p>
+                    <p>Текст 2</p>
                 </div>
-                <div data-hash="slide3" class="swiper-slide">
+                <div class="swiper-slide">
                     <img src="https://swiperjs.com/demos/images/abstract-3.jpg" />
-                    <p>slide3</p>
+                    <p>Текст 3</p>
                 </div>
             </div>
 
@@ -85,22 +80,22 @@
             <div class="swiper-button-prev s1-prev"></div>
             <div class="swiper-button-next s1-next"></div>
 
-            <div class="swiper-scrollbar s1-scrollbar"></div>
+            <!-- <div class="swiper-scrollbar s1-scrollbar"></div> -->
         </div>
 
         <div class="swiper swiper2">
             <div class="swiper-wrapper">
                 <div class="swiper-slide">
                     <img src="https://swiperjs.com/demos/images/abstract-1.jpg" />
-                    <p>Текст</p>
+                    <p>Текст 1</p>
                 </div>
                 <div class="swiper-slide">
                     <img src="https://swiperjs.com/demos/images/abstract-2.jpg" />
-                    <p>Текст</p>
+                    <p>Текст 2</p>
                 </div>
                 <div class="swiper-slide">
                     <img src="https://swiperjs.com/demos/images/abstract-3.jpg" />
-                    <p>Текст</p>
+                    <p>Текст 3</p>
                 </div>
             </div>
 
@@ -120,11 +115,8 @@
             direction: 'horizontal',
             loop: true, 
             effect: 'slide',
-
+            centeredSlides: false,
             spaceBetween: 30,
-            hashNavigation: {
-                watchState: true,
-            },
 
             pagination: {
                 el: '.s1-pagination',
@@ -146,18 +138,21 @@
         const swiper2 = new Swiper('.swiper2', {
 
             direction: 'horizontal',
-            loop: true, 
+            loop: false, 
             effect: 'fade',
+            slidesPerView: 3,
+            centeredSlides: true,
+            spaceBetween: 50,
 
             pagination: {
                 el: '.s2-pagination',
                 type: 'custom',
             },
 
-            navigation: {
-                nextEl: '.s2-next',
-                prevEl: '.s2-prev',
-            },
+            // navigation: {
+            //     nextEl: '.s2-next',
+            //     prevEl: '.s2-prev',
+            // },
 
             scrollbar: {
                 el: '.s2-scrollbar',
