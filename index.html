@@ -62,15 +62,16 @@
         <div class="swiper swiper1">
             <div class="swiper-wrapper">
                 <div class="swiper-slide">
-                    <img src="https://swiperjs.com/demos/images/abstract-1.jpg" />
+                    <img src="https://cdn.imagetourls.com/uploads/tyImg/81rSjmMq.jpg" />
+                    <!--  Изображения должны работать в течении 7 дней после загрузки  -->
                     <p>Текст 1</p>
                 </div>
                 <div class="swiper-slide">
-                    <img src="https://swiperjs.com/demos/images/abstract-2.jpg" />
+                    <img src="https://cdn.imagetourls.com/uploads/tyImg/12aVl75nG.jpg" />
                     <p>Текст 2</p>
                 </div>
                 <div class="swiper-slide">
-                    <img src="https://swiperjs.com/demos/images/abstract-3.jpg" />
+                    <img src="https://cdn.imagetourls.com/uploads/tyImg/ptbpVtSg.jpg" />
                     <p>Текст 3</p>
                 </div>
             </div>
@@ -86,15 +87,15 @@
         <div class="swiper swiper2">
             <div class="swiper-wrapper">
                 <div class="swiper-slide">
-                    <img src="https://swiperjs.com/demos/images/abstract-1.jpg" />
+                    <img src="https://cdn.imagetourls.com/uploads/tyImg/vxBSEuD9.jpg" />
                     <p>Текст 1</p>
                 </div>
                 <div class="swiper-slide">
-                    <img src="https://swiperjs.com/demos/images/abstract-2.jpg" />
+                    <img src="https://cdn.imagetourls.com/uploads/tyImg/cyRsWgKN.jpg" />
                     <p>Текст 2</p>
                 </div>
                 <div class="swiper-slide">
-                    <img src="https://swiperjs.com/demos/images/abstract-3.jpg" />
+                    <img src="https://cdn.imagetourls.com/uploads/tyImg/35pb9HAT.jpg" />
                     <p>Текст 3</p>
                 </div>
             </div>
@@ -117,12 +118,15 @@
             effect: 'slide',
             centeredSlides: false,
             spaceBetween: 30,
+            speed: 700,
 
             pagination: {
                 el: '.s1-pagination',
                 type: 'progressbar',
+                // прогрессбар есть, но его почти не видно из-за border-radius
             },
 
+            // я не понял, как сделать точки вместе стрелок - в swiper нет такой встроенной функции. там есть только bullets для пагинации, но пагинация - progressbar
             navigation: {
                 nextEl: '.s1-next',
                 prevEl: '.s1-prev',
@@ -139,16 +143,28 @@
 
             direction: 'horizontal',
             loop: false, 
-            effect: 'fade',
+            effect: 'slide',
+            // не работает с fade
             slidesPerView: 3,
             centeredSlides: true,
             spaceBetween: 50,
+            speed: 400,
+            // изменение скорости не имеет смысла, так как навигация отключена по требованию задания, а на пролистывание мышкой скорость не влияет
+            
+            // slideEffect: {
+            //     shadow: true,
+            //     slideShadows: true,
+            //     shadowOffset: 100,
+            //     shadowScale: 0.94,
+            // },
+            // эта настройка работает с эффектом cube, но не со slide. в песочнице (playground) также нет настройки с тенью для slide 
 
             pagination: {
                 el: '.s2-pagination',
                 type: 'custom',
             },
 
+            // отключено по тз
             // navigation: {
             //     nextEl: '.s2-next',
             //     prevEl: '.s2-prev',
@@ -162,3 +178,39 @@
     </script>
 </body>
 </html> 
+
+<!-- ================================================================================
+ВАРИАНТ №29
+================================================================================
+
+ТЕМАТИКА ИЗОБРАЖЕНИЙ:
+  • Swiper 1: Фантастика и космос +
+  • Swiper 2: Рассветы и закаты +
+
+ПАРАМЕТРЫ SWIPER 1:
+  • Эффект перехода: slide +
+  • Направление: horizontal +
+  • Расположение текста: текст внизу по центру +
+  • Стиль пагинации: progressbar +
+  • Навигация: только точки -
+  • Слайдов в видимой области: 1 +
+  • Отступ между слайдами: 30px +
+  • Скорость перехода: 700ms +
+  • Border-radius: 50% +
+  • Тень: без тени +
+  • loop: true +
+  • centeredSlides: false +
+
+ПАРАМЕТРЫ SWIPER 2:
+  • Эффект перехода: fade +-
+  • Направление: horizontal +
+  • Расположение текста: текст посередине по центру +
+  • Стиль пагинации: custom +
+  • Навигация: без навигации +
+  • Слайдов в видимой области: 3 +
+  • Отступ между слайдами: 50px +
+  • Скорость перехода: 400ms +
+  • Border-radius: 0px +
+  • Тень: сильная тень -
+  • loop: false +
+  • centeredSlides: true + -->
